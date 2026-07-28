@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Gracefully suppress benign Vite WebSocket HMR errors in the sandbox dev environment
+      window.addEventListener('unhandledrejection', function(event) {
+        const msg = event.reason ? (event.reason.message || String(event.reason)) : '';
+        if (msg.toLowerCase().includes('websocket') || msg.toLowerCase().includes('web socket')) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+
+      window.addEventListener('error', function(event) {
+        const msg = event.message || '';
+        if (msg.toLowerCase().includes('websocket') || msg.toLowerCase().includes('web socket') || msg.toLowerCase().includes('vite')) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

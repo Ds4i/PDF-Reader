@@ -1,0 +1,6 @@
+{
+  "name": "PDF Visual Mark & Data Extractor",
+  "description": "Upload multiple PDFs to scan for specific cut marks, visual stamps, and identification marks, extracting key invoice details, total amounts, and vendor information into a structured spreadsheet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
